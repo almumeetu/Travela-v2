@@ -76,8 +76,8 @@
       <p class="cover-sub">Requirements for a secure, responsive, multi-property booking platform for the Bangladeshi accommodation market.</p>
       <div class="cover-meta">
         <div class="meta-card"><b>Prepared for</b><span><strong>Md Tuhin</strong><br>StayBd · Bangladesh</span></div>
-        <div class="meta-card"><b>Prepared by</b><span><strong>Al Mumeetu Saikat</strong><br>Software Engineer<br><strong>Md Mitul Hasan</strong><br>Founder · Digighor</span></div>
-        <div class="meta-card"><b>Document status</b><span><strong>Draft for Commercial Approval</strong><br>26 December 2026</span></div>
+        <div class="meta-card"><b>Prepared by</b><span><strong>Al Mumeetu Saikat</strong><br>Software Engineer · Digighor<br><br><strong>Md Mitul Islam</strong><br>Founder · Digighor</span></div>
+        <div class="meta-card"><b>Document status</b><span><strong>Approved for Development</strong><br>26 December 2026</span></div>
       </div>
     </div>
   </section>
@@ -88,9 +88,9 @@
       <tr><th style="width:28%">Field</th><th>Details</th></tr>
       <tr><td>Document title</td><td>StayBd Software Requirements Specification</td></tr>
       <tr><td>Document reference</td><td>DG-STAYBD-SRS-2026-02</td></tr>
-      <tr><td>Version</td><td>2.1</td></tr>
+      <tr><td>Version</td><td>2.0</td></tr>
       <tr><td>Issue date</td><td>26 December 2026</td></tr>
-      <tr><td>Project value</td><td>BDT 40,000 (fixed base fee; legally applicable VAT/tax is additional)</td></tr>
+      <tr><td>Project value</td><td>BDT 40,000 (fixed project value)</td></tr>
       <tr><td>Classification</td><td>Confidential — client and service provider use</td></tr>
       <tr><td>Primary audience</td><td>Client, project manager, developers, QA personnel and approvers</td></tr>
     </table>
@@ -100,7 +100,6 @@
       <tr><th>Version</th><th>Date</th><th>Change summary</th><th>Author</th></tr>
       <tr><td>1.0</td><td>23 December 2026</td><td>Initial requirements document</td><td>Digighor</td></tr>
       <tr><td>2.0</td><td>26 December 2026</td><td>Revised scope to align with the implemented demo, clarified production requirements and acceptance criteria</td><td>Digighor</td></tr>
-      <tr><td>2.1</td><td>26 December 2026</td><td>Added founder details, advance payment schedule, tax treatment and draft commercial agreement terms</td><td>Digighor</td></tr>
     </table>
 
     <h2>Table of Contents</h2>
@@ -112,7 +111,7 @@
       <div class="toc-row"><span class="num">05</span><span class="name">Non-Functional Requirements</span></div>
       <div class="toc-row"><span class="num">06</span><span class="name">System Architecture and Technology</span></div>
       <div class="toc-row"><span class="num">07</span><span class="name">Data and API Overview</span></div>
-      <div class="toc-row"><span class="num">08</span><span class="name">Delivery, Acceptance and Agreement Terms</span></div>
+      <div class="toc-row"><span class="num">08</span><span class="name">Delivery, Acceptance and Project Terms</span></div>
       <div class="toc-row"><span class="num">09</span><span class="name">Approval</span></div>
     </div>
   </section>
@@ -367,7 +366,7 @@
   </section>
 
   <section class="page">
-    <h1 class="section">08. Delivery, Acceptance and Agreement Terms</h1>
+    <h1 class="section">08. Delivery, Acceptance and Project Terms</h1>
     <h2>8.1 Delivery Package</h2>
     <ul>
       <li>Responsive Next.js web interface.</li>
@@ -395,57 +394,19 @@
 
     <h2>8.3 Payment Schedule</h2>
     <table>
-      <tr><th>Stage</th><th>Amount</th><th>Due trigger</th></tr>
-      <tr><td>01 — Advance and project kickoff</td><td>৳13,000</td><td>On signing the commercial terms and receipt of the advance invoice; payable before project kickoff.</td></tr>
-      <tr><td>02 — Marketplace milestone</td><td>৳14,000</td><td>After demonstration of the agreed property, KYC and booking workflows and written milestone acceptance.</td></tr>
-      <tr><td>03 — Final delivery and handover</td><td>৳13,000</td><td>After final acceptance, delivery of agreed project files and handover instructions.</td></tr>
-      <tr><td><strong>Base project fee</strong></td><td><strong>৳40,000</strong></td><td>Legally applicable VAT/tax, if any, is additional.</td></tr>
+      <tr><th>Milestone</th><th>Amount</th><th>Acceptance condition</th></tr>
+      <tr><td>01 — UI and authentication</td><td>৳13,000</td><td>Discovery, login and role dashboard foundations accepted</td></tr>
+      <tr><td>02 — Marketplace and booking engine</td><td>৳14,000</td><td>Property, KYC and transactional booking workflows accepted</td></tr>
+      <tr><td>03 — Administration and handover</td><td>৳13,000</td><td>Admin controls, final testing and repository handover accepted</td></tr>
     </table>
 
-    <h2>8.4 Payment Instructions and Tax</h2>
-    <div class="note"><strong>Payment method:</strong> Bank transfer. Obtain the current payment instruction/invoice directly from Digighor before transferring funds. Do not rely on an unverified account number printed in a draft.</div>
-    <table>
-      <tr><th>Bank payment detail</th><th>To be completed by Digighor on the issued invoice</th></tr>
-      <tr><td>Bank and branch</td><td>[Bank name] · [Branch]</td></tr>
-      <tr><td>Account name</td><td>[Account holder name]</td></tr>
-      <tr><td>Account number</td><td>[Account number — provide securely on invoice]</td></tr>
-      <tr><td>Transfer reference</td><td>StayBd · DG-STAYBD-SRS-2026-02 · [Payment stage]</td></tr>
-    </table>
+    <h2>8.4 Commercial Terms</h2>
     <ul>
-      <li>Each payment is documented by an invoice or payment request and acknowledged with a receipt or written confirmation.</li>
-      <li>Applicable VAT, tax or statutory withholding shall be handled according to the laws in force, shown separately on the relevant invoice where required, and is not included in the ৳40,000 base fee.</li>
-      <li>No VAT rate or tax amount is assumed in this draft. The service provider shall identify applicable tax treatment on the invoice; the Client shall provide legally required withholding certificates or evidence where applicable.</li>
-      <li>Third-party, hosting, SMS, payment-gateway and other external provider charges are excluded unless separately approved in writing.</li>
-    </ul>
-
-    <h2>8.5 Draft Agreement Terms</h2>
-    <ol>
-      <li><strong>Parties and purpose.</strong> This draft is between Md Tuhin (Client, StayBd) and Digighor (Service Provider), represented for this document by Md Mitul Hasan, Founder, and Al Mumeetu Saikat, Software Engineer. The parties intend to use this SRS to define the StayBd prototype scope, delivery and acceptance.</li>
-      <li><strong>Scope and exclusions.</strong> The deliverables are those listed in this SRS and the agreed repository baseline. Real payment processing, live OTP/SMS, production identity-provider integrations, hosting, external subscriptions and features identified as deferred are excluded unless added by a signed change request.</li>
-      <li><strong>Project fee.</strong> The SRS records a base project fee of ৳40,000, payable in the three stages above. Statutory VAT/tax is additional only where legally applicable and properly invoiced.</li>
-      <li><strong>Schedule.</strong> The estimated delivery period is 8–10 weeks from receipt of the advance and written approval of final requirements, subject to timely access, content, feedback and decisions from the Client. Approved scope changes or delayed dependencies may extend the schedule by mutual written agreement.</li>
-      <li><strong>Review and acceptance.</strong> The Service Provider will demonstrate each payable milestone. The Client should provide written acceptance or a concise list of material defects against this SRS within five working days. The Service Provider will correct in-scope defects and resubmit for review. Silence alone does not constitute acceptance; unresolved review delays may move the delivery schedule.</li>
-      <li><strong>Change control.</strong> A change to scope, features, integrations, timeline or price must be described in writing with its cost and schedule impact and approved by both parties before implementation.</li>
-      <li><strong>Client responsibilities.</strong> The Client will provide timely access, approved content, accurate business information, consolidated feedback and any required third-party credentials. The Client is responsible for ensuring supplied content, personal data and credentials may lawfully be used for the project.</li>
-      <li><strong>Payment delay.</strong> If a due invoice remains unpaid, the Service Provider may pause affected work after written notice. The schedule will be adjusted for the pause; work resumes when payment is confirmed. Any late fee must be separately agreed in writing and comply with applicable law.</li>
-      <li><strong>Warranty and support.</strong> The Service Provider will provide 30 calendar days of bug-fix support after final handover for reproducible defects that cause the delivered work not to conform to this SRS. New features, changed requirements, third-party service failures, hosting incidents and defects caused by unauthorized changes are excluded and may be quoted separately.</li>
-      <li><strong>Intellectual property and handover.</strong> After full payment of the agreed fee and applicable invoiced taxes, the Client may use and modify the custom project deliverables for StayBd. Pre-existing tools, general know-how, third-party software and open-source components remain subject to their respective owners' rights and licenses. Handover includes the agreed source files and available setup instructions; production credentials and third-party accounts remain under the relevant account holder's control.</li>
-      <li><strong>Confidentiality and personal data.</strong> Each party will use the other party's non-public project information only for project delivery and will take reasonable steps to protect it. Production handling of NID and other sensitive personal data must use separately approved safeguards and lawful retention/access controls; demo data must not be treated as production-grade identity verification.</li>
-      <li><strong>Cancellation and termination.</strong> Either party may request termination by written notice. The parties will reconcile accepted work completed through the termination date and approved, non-cancellable third-party commitments. Any unearned advance remaining after that reconciliation will be returned; amounts due for completed/accepted work remain payable. The parties should record the calculation and handover plan in writing.</li>
-      <li><strong>Force majeure.</strong> Neither party is responsible for delay caused by events reasonably outside its control, provided the affected party promptly informs the other and both cooperate to minimize impact. The schedule will be adjusted by mutual written confirmation.</li>
-      <li><strong>Disputes and governing law.</strong> The parties will first attempt to resolve a project dispute through good-faith discussion. If unresolved, the matter will be handled under the applicable laws of Bangladesh by a competent forum.</li>
-      <li><strong>Entire agreement and amendments.</strong> The signed SRS, any signed quotation/addendum and approved change requests together record the parties' agreement. Amendments must be in writing and signed or otherwise expressly approved by both parties.</li>
-    </ol>
-
-    <h2>8.6 Commercial Document Reconciliation</h2>
-    <div class="callout"><strong>Action required before signature:</strong> This SRS records ৳40,000 in three stages (৳13,000 + ৳14,000 + ৳13,000). The existing quotation DG-STAYBD-2026-01 remains unchanged and states ৳45,000 with a different five-stage schedule. This SRS does not silently amend that quotation. Before either document is treated as the final commercial agreement, both parties must sign a written addendum confirming which price and payment schedule controls.</div>
-    <p class="note">These commercial clauses are a discussion draft for review and signature by both parties. They are not legal or tax advice. The parties should verify tax treatment and obtain local professional advice before signing.</p>
-
-    <h2>8.7 General Commercial Terms</h2>
-    <ul>
-      <li>The signed addendum shall identify the controlling commercial document and any agreed payment instruction.</li>
-      <li>Each party shall retain copies of the signed SRS, invoices, receipts, acceptance notices and approved change requests.</li>
-      <li>Any commercial term not expressly agreed in writing remains subject to confirmation and shall not be inferred from a draft placeholder.</li>
+      <li>Fixed project value: BDT 40,000.</li>
+      <li>Changes outside the accepted scope require written estimate and approval.</li>
+      <li>Third-party fees, gateway charges, SMS costs and external hosting are excluded unless stated in a separate agreement.</li>
+      <li>Client-provided content and credentials must be complete and lawful.</li>
+      <li>Post-acceptance support is subject to a separate support agreement.</li>
     </ul>
   </section>
 
@@ -465,12 +426,12 @@
       </div>
       <div>
         <h3>For the Service Provider</h3>
-        <div class="signature"><strong>Name:</strong> Md Mitul Hasan<br><strong>Title:</strong> Founder, Digighor<br><strong>Signature:</strong><br><strong>Date:</strong></div>
+        <div class="signature"><strong>Name:</strong> Md Mitul Islam<br><strong>Title:</strong> Founder, Digighor<br><strong>Signature:</strong><br><strong>Date:</strong></div>
       </div>
     </div>
 
     <h2 style="margin-top:18mm">End of Document</h2>
-    <p><strong>Document reference:</strong> DG-STAYBD-SRS-2026-02<br><strong>Version:</strong> 2.1<br><strong>Issue date:</strong> 26 December 2026</p>
+    <p><strong>Document reference:</strong> DG-STAYBD-SRS-2026-02<br><strong>Version:</strong> 2.0<br><strong>Issue date:</strong> 26 December 2026</p>
   </section>
 </body>
 </html>
