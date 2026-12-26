@@ -1,0 +1,132 @@
+// StayBd — Demo schema (SQLite)
+// Production uses PostgreSQL 16 with proper enums; demo uses SQLite strings for portability.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id            String     @id @default(cuid())
+  name          String
+  email         String     @unique
+  phone         String     @unique // Bangladeshi format 01[3-9]XXXXXXXX
+  password      String // demo only; production uses bcrypt + phone OTP
+  role          String     @default("GUEST") // SUPER_ADMIN | ADMIN | OWNER | GUEST | STAFF
+  isActive      Boolean    @default(true)
+  kyc           Kyc?
+  properties    Property[]
+  bookings      Booking[]
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+}
+
+model Kyc {
+  id            String     @id @default(cuid())
+  userId        String     @unique
+  user          User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // NID-sensitive — production stores in its own table, never returned to non-reviewers
+  nidNumber     String
+  nidFullName   String
+  dob           DateTime?
+  address       String?
+  documentUrl   String?
+  status        String     @default("PENDING") // PENDING | APPROVED | REJECTED
+  reviewedBy    String?
+  reviewedAt    DateTime?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+}
+
+model Property {
+  id            String     @id @default(cuid())
+  ownerId       String
+  owner         User       @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name          String
+  description   String?
+  location      String     // e.g. "Cox's Bazar"
+  address       String?
+  city          String
+  country       String     @default("Bangladesh")
+  type          String     @default("APARTMENT") // HOUSE | APARTMENT | VILLA | HOTEL | RESORT
+  status        String     @default("DRAFT") // DRAFT | SUBMITTED | APPROVED | REJECTED
+  images        String     @default("[]") // JSON array of URLs (demo)
+  amenities     String     @default("[]") // JSON array
+  isPublished   Boolean    @default(true)
+  rating        Float      @default(0)
+  roomTypes     RoomType[]
+  bookings      Booking[]
+  pricingConfig PricingConfig?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+}
+
+model RoomType {
+  id            String     @id @default(cuid())
+  propertyId    String
+  property      Property   @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  name          String     // e.g. "Deluxe Sea View"
+  description   String?
+  capacity      Int        @default(2)
+  basePrice     Int        // BDT per night
+  totalRooms    Int        @default(1)
+  availableRooms Int       @default(1)
+  bookings      Booking[]
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+}
+
+model Booking {
+  id            String     @id @default(cuid())
+  bookingCode   String     @unique // e.g. STAY-2026-0001
+  guestId       String
+  guest         User       @relation(fields: [guestId], references: [id])
+  propertyId    String
+  property      Property   @relation(fields: [propertyId], references: [id])
+  roomTypeId    String
+  roomType      RoomType   @relation(fields: [roomTypeId], references: [id])
+  checkIn       DateTime
+  checkOut      DateTime
+  nights        Int
+  guests        Int        @default(1)
+  status        String     @default("PENDING") // PENDING | CONFIRMED | CHECKED_IN | COMPLETED | CANCELLED
+  // Immutable pricing snapshot (production: snapshot from PricingConfig)
+  nightlyRate   Int
+  subtotal      Int
+  discount      Int        @default(0)
+  serviceFee    Int        @default(0)
+  totalAmount   Int
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+}
+
+model PricingConfig {
+  id            String     @id @default(cuid())
+  propertyId    String     @unique
+  property      Property   @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  // commission: PERCENT (e.g. 10% of total) or FIXED (BDT per booking)
+  commissionType String    @default("PERCENT")
+  commissionValue Float    @default(10)
+  minPrice      Int?       // min nightly rate bound
+  maxPrice      Int?       // max nightly rate bound
+  maxDiscountPct Float     @default(20) // cap on discount %
+  isActive      Boolean    @default(true)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+}
+
+// Global pricing configuration (single record, singleton pattern)
+model GlobalPricingConfig {
+  id            String     @id @default(cuid())
+  commissionType String    @default("PERCENT")
+  commissionValue Float    @default(10)
+  minPrice      Int?       // min nightly rate bound globally
+  maxPrice      Int?       // max nightly rate bound globally
+  maxDiscountPct Float     @default(20) // cap on discount % globally
+  isActive      Boolean    @default(true)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+}

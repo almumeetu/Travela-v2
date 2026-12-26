@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quotation — StayBd | Digighor</title>
+<style>
+  @font-face { font-family: "Playfair Display"; font-weight: 700; src: url("fonts/font_7.woff2") format("woff2"); }
+  @font-face { font-family: "Playfair Display"; font-weight: 800; src: url("fonts/font_9.woff2") format("woff2"); }
+  @font-face { font-family: "Manrope"; font-weight: 400; src: url("fonts/font_3.woff2") format("woff2"); }
+  @font-face { font-family: "Manrope"; font-weight: 500; src: url("fonts/font_4.woff2") format("woff2"); }
+  @font-face { font-family: "Manrope"; font-weight: 600; src: url("fonts/font_5.woff2") format("woff2"); }
+  @font-face { font-family: "Manrope"; font-weight: 700; src: url("fonts/font_1.woff2") format("woff2"); }
+  @font-face { font-family: "Manrope"; font-weight: 800; src: url("fonts/font_2.woff2") format("woff2"); }
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: #1e293b;
+    font-size: 10.5px;
+    line-height: 1.6;
+    background: #fff;
+  }
+  .serif { font-family: "Playfair Display", Georgia, "Times New Roman", serif; }
+
+  /* ---------- COVER PAGE ---------- */
+  .cover {
+    height: 297mm;
+    position: relative;
+    background: linear-gradient(155deg, #0a1f3c 0%, #0d2b52 45%, #0e5a7d 100%);
+    color: #fff;
+    padding: 20mm 18mm;
+    overflow: hidden;
+    page-break-after: always;
+  }
+  /* decorative rings */
+  .cover::before, .cover::after {
+    content: ""; position: absolute; border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.10);
+  }
+  .cover::before { width: 340px; height: 340px; top: -120px; right: -100px; }
+  .cover::after { width: 480px; height: 480px; bottom: -180px; left: -160px; border-width: 1px; }
+  .cover-inner { position: relative; z-index: 2; display: flex; flex-direction: column; height: 100%; }
+
+  .cover-top { display: flex; justify-content: space-between; align-items: center; }
+  .c-brand { display: flex; align-items: center; gap: 12px; }
+  .c-logo {
+    width: 46px; height: 46px; border-radius: 3px;
+    background: linear-gradient(135deg, #f5b942, #f0a11c);
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Playfair Display", serif; font-weight: 800; font-size: 24px; color: #0a1f3c;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  }
+  .c-brand-name { font-weight: 800; font-size: 17px; letter-spacing: 0.5px; }
+  .c-brand-sub { font-size: 8.5px; opacity: 0.75; letter-spacing: 1.5px; text-transform: uppercase; }
+  .c-badge {
+    font-size: 8.5px; letter-spacing: 1.5px; text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.35); border-radius: 3px; padding: 6px 14px; opacity: 0.9;
+  }
+
+  .cover-mid { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .c-eyebrow { font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: #f5b942; font-weight: 700; }
+  .c-title { font-family: "Playfair Display", serif; font-size: 62px; font-weight: 800; letter-spacing: 2px; margin-top: 10px; line-height: 1; }
+  .c-for { margin-top: 14px; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; opacity: 0.8; }
+  .c-project { font-family: "Playfair Display", serif; font-size: 40px; font-weight: 700; margin-top: 4px; color: #f5b942; }
+  .c-desc { margin-top: 6px; font-size: 11.5px; opacity: 0.85; letter-spacing: 0.5px; }
+  .c-rule { width: 74px; height: 3px; background: #f5b942; border-radius: 3px; margin-top: 26px; }
+
+  .cover-cards { display: flex; gap: 14px; margin-top: 28px; }
+  .cover-card { flex: 1; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); border-radius: 3px; padding: 13px 15px; backdrop-filter: blur(2px); }
+  .cover-card .lab { font-size: 8px; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.65; }
+  .cover-card .nm { font-weight: 700; font-size: 12px; margin-top: 4px; }
+  .cover-card .sm { font-size: 9px; opacity: 0.7; margin-top: 2px; }
+
+  .cover-bottom { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 26px; }
+  .c-amount-lab { font-size: 8.5px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.7; }
+  .c-amount { font-family: "Playfair Display", serif; font-size: 46px; font-weight: 800; color: #f5b942; line-height: 1.05; }
+  .c-amount-sub { font-size: 9px; opacity: 0.75; }
+  .c-meta { text-align: right; font-size: 9px; line-height: 1.8; opacity: 0.8; }
+  .c-meta .k { opacity: 0.6; letter-spacing: 0.5px; }
+
+  /* ---------- BODY PAGES ---------- */
+  .bodypage { padding: 15mm 15mm 13mm; page-break-after: always; }
+  .bodypage:last-child { page-break-after: auto; }
+
+  .headline { display: flex; justify-content: space-between; align-items: center; border-bottom: 2.5px solid #0d2b52; padding-bottom: 10px; margin-bottom: 18px; }
+  .headline .h-left { display: flex; align-items: center; gap: 10px; }
+  .headline .h-logo { width: 30px; height: 30px; border-radius: 3px; background: linear-gradient(135deg, #f5b942, #f0a11c); display: flex; align-items: center; justify-content: center; font-family: "Playfair Display", serif; font-weight: 800; font-size: 16px; color: #0a1f3c; }
+  .headline .h-name { font-weight: 800; font-size: 14px; }
+  .headline .h-sub { font-size: 8px; color: #64748b; letter-spacing: 1px; text-transform: uppercase; }
+  .headline .h-doc { text-align: right; }
+  .headline .h-doc h2 { font-family: "Playfair Display", serif; font-size: 22px; font-weight: 700; color: #0d2b52; letter-spacing: 1px; }
+  .headline .h-doc .ref { font-size: 8.5px; color: #64748b; margin-top: 2px; }
+
+  .section { margin-top: 16px; }
+  .sec-title { font-size: 12.5px; font-weight: 800; color: #0d2b52; letter-spacing: 0.5px; text-transform: uppercase; border-left: 4px solid #f0a11c; padding-left: 10px; margin-bottom: 9px; }
+  .sub { font-weight: 700; font-size: 10.5px; color: #0d2b52; margin: 12px 0 6px; }
+
+  .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 3px; padding: 11px 14px; }
+  .card p { margin-bottom: 5px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  .flow { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; align-items: center; }
+  .flow-item { background: #eef2f7; border: 1px solid #dde4ec; border-radius: 3px; padding: 5px 12px; font-size: 9px; font-weight: 700; color: #334155; }
+  .flow-arrow { color: #f0a11c; font-weight: 800; font-size: 11px; }
+
+  /* role journey cards */
+  .role-card { display: flex; gap: 11px; align-items: flex-start; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0d2b52; border-radius: 3px; padding: 8px 12px; margin-bottom: 7px; break-inside: avoid; }
+  .role-card.host { border-left-color: #0e5a7d; }
+  .role-card.admin { border-left-color: #f0a11c; }
+  .role-icon { width: 34px; height: 34px; border-radius: 3px; background: linear-gradient(135deg, #0d2b52, #0e5a7d); color: #f5b942; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .role-card.host .role-icon { background: linear-gradient(135deg, #0e5a7d, #0d2b52); }
+  .role-card.admin .role-icon { background: linear-gradient(135deg, #f0a11c, #f5b942); color: #0a1f3c; }
+  .role-body { flex: 1; }
+  .role-head { display: flex; align-items: baseline; gap: 8px; }
+  .role-name { font-weight: 800; font-size: 11.5px; color: #0d2b52; }
+  .role-tag { font-size: 8.5px; color: #94a3b8; letter-spacing: 0.5px; text-transform: uppercase; font-weight: 600; }
+  .role-desc { font-size: 9.5px; color: #475569; margin: 2px 0 6px; }
+  .role-flow { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .role-flow .flow-item { padding: 4px 10px; font-size: 8.5px; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+  thead th { background: #0d2b52; color: #fff; font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.6px; text-align: left; padding: 7px 10px; font-weight: 700; }
+  thead th.r, td.r { text-align: right; }
+  tbody td { padding: 5px 10px; border-bottom: 1px solid #e8edf3; font-size: 9.5px; vertical-align: top; }
+  tbody tr:nth-child(even) td { background: #fafbfd; }
+  .mn { font-weight: 800; color: #f0a11c; }
+
+  /* milestone price card */
+  .ms-card { display: flex; gap: 12px; align-items: flex-start; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #f0a11c; border-radius: 3px; padding: 11px 14px; margin-bottom: 9px; break-inside: avoid; }
+  .ms-num { width: 30px; height: 30px; border-radius: 3px; background: #0d2b52; color: #f5b942; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ms-body { flex: 1; }
+  .ms-title { font-weight: 800; font-size: 11px; color: #0d2b52; }
+  .ms-desc { font-size: 9.5px; color: #64748b; margin-top: 1px; }
+  .ms-amt { text-align: right; flex-shrink: 0; }
+  .ms-amt .a { font-weight: 800; font-size: 13px; color: #0d2b52; }
+  .ms-amt .p { font-size: 8.5px; color: #94a3b8; }
+  .ms-total { display: flex; justify-content: space-between; align-items: center; background: linear-gradient(135deg, #0d2b52, #0e5a7d); color: #fff; border-radius: 3px; padding: 12px 16px; margin-top: 4px; break-inside: avoid; }
+  .ms-total .l { font-weight: 800; font-size: 12px; letter-spacing: 0.5px; }
+  .ms-total .v { font-family: "Playfair Display", serif; font-size: 22px; font-weight: 800; color: #f5b942; }
+
+  .terms { list-style: none; margin-top: 4px; }
+  .terms li { padding: 5px 0 5px 20px; position: relative; border-bottom: 1px dashed #e8edf3; font-size: 10px; }
+  .terms li:before { content: "◆"; position: absolute; left: 2px; color: #f0a11c; font-size: 7px; top: 8px; }
+  .terms li:last-child { border-bottom: none; }
+  .terms strong { color: #0d2b52; }
+
+  .valid-badge { display: inline-block; background: #ecfdf5; border: 1px solid #a7f3d0; color: #047857; padding: 3px 10px; border-radius: 3px; font-weight: 700; font-size: 9px; }
+
+  /* contacts */
+  .contacts { display: flex; gap: 12px; margin-top: 8px; }
+  .contact-box { flex: 1; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 3px; overflow: hidden; }
+  .contact-box .ch { background: linear-gradient(135deg, #0d2b52, #0e5a7d); color: #fff; padding: 8px 12px; display: flex; align-items: center; gap: 8px; }
+  .contact-box .ch .dot { width: 22px; height: 22px; border-radius: 3px; background: linear-gradient(135deg, #f5b942, #f0a11c); color: #0a1f3c; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 10px; flex-shrink: 0; }
+  .contact-box .ch .ct { font-size: 9px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; }
+  .contact-box .cb { padding: 10px 12px; }
+  .contact-box .r { font-size: 9.5px; margin-bottom: 6px; display: flex; align-items: baseline; }
+  .contact-box .r:last-child { margin-bottom: 0; }
+  .contact-box .r .k { color: #94a3b8; display: inline-block; width: 56px; flex-shrink: 0; font-size: 8.5px; letter-spacing: 0.3px; }
+  .contact-box .r .v { font-weight: 600; color: #1e293b; word-break: break-word; }
+
+  /* signature */
+  .sign { display: flex; justify-content: space-between; gap: 22px; margin-top: 24px; }
+  .sign-box { flex: 1; text-align: center; }
+  .sign-box .rule { border-top: 1.5px solid #334155; margin-top: 30px; padding-top: 6px; }
+  .sign-box .name { font-weight: 800; font-size: 10.5px; color: #0d2b52; }
+  .sign-box .role { font-size: 8.5px; color: #64748b; margin-top: 1px; line-height: 1.4; }
+  .sign-box .date { font-size: 8.5px; color: #94a3b8; margin-top: 5px; font-style: italic; }
+
+  .footer { margin-top: 14px; padding-top: 7px; border-top: 1.5px solid #e2e8f0; text-align: center; font-size: 8px; color: #94a3b8; }
+  .note { font-size: 8.5px; color: #64748b; margin-top: 5px; font-style: italic; }
+
+  .two-col { display: flex; gap: 16px; }
+  .two-col > div { flex: 1; }
+  .avoid { break-inside: avoid; }
+  .pb { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<div class="cover">
+  <div class="cover-inner">
+    <div class="cover-top">
+      <div class="c-brand">
+        <div class="c-logo">D</div>
+        <div>
+          <div class="c-brand-name">DIGIGHOR</div>
+          <div class="c-brand-sub">Digital Solutions &amp; Software</div>
+        </div>
+      </div>
+      <div class="c-badge">Official Quotation</div>
+    </div>
+
+    <div class="cover-mid">
+      <div class="c-eyebrow">Proposal &amp; Quotation</div>
+      <div class="c-title">QUOTATION</div>
+      <div class="c-for">Prepared For</div>
+      <div class="c-project">StayBd</div>
+      <div class="c-desc">Multi-Property Accommodation Booking Marketplace</div>
+      <div class="c-rule"></div>
+
+      <div class="cover-cards">
+        <div class="cover-card">
+          <div class="lab">Client</div>
+          <div class="nm">Md Tuhin</div>
+          <div class="sm">StayBd · Bangladesh</div>
+        </div>
+        <div class="cover-card">
+          <div class="lab">Prepared By</div>
+          <div class="nm">Digighor</div>
+          <div class="sm">Al Mumeetu Saikat (Software Engineer)</div>
+        </div>
+        <div class="cover-card">
+          <div class="lab">Project Type</div>
+          <div class="nm">Full-Stack Web</div>
+          <div class="sm">Marketplace Platform</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-bottom">
+      <div>
+        <div class="c-amount-lab">Total Investment</div>
+        <div class="c-amount">৳45,000</div>
+        <div class="c-amount-sub">Fixed Price · Milestone Based · All-inclusive</div>
+      </div>
+      <div class="c-meta">
+        <div><span class="k">Quotation Ref:</span> DG-STAYBD-2026-01</div>
+        <div><span class="k">Date:</span> 20 December 2026</div>
+        <div><span class="k">Valid:</span> 30 Days</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PAGE 2 ================= -->
+<div class="bodypage">
+  <div class="headline">
+    <div class="h-left">
+      <div class="h-logo">D</div>
+      <div>
+        <div class="h-name">DIGIGHOR</div>
+        <div class="h-sub">Digital Solutions &amp; Software</div>
+      </div>
+    </div>
+    <div class="h-doc">
+      <h2>QUOTATION</h2>
+      <div class="ref">Ref: DG-STAYBD-2026-01 · Date: 20 Dec 2026</div>
+    </div>
+  </div>
+
+  <!-- Intro -->
+  <div class="section">
+    <div class="sec-title">1. Introduction</div>
+    <div class="card">
+      <p>Thank you for the opportunity to quote for the development of <strong>StayBd</strong> — a production-grade, multi-property booking marketplace (Airbnb-style, international quality) for Bangladesh. This quotation covers the complete design, development, testing and handover of the platform.</p>
+      <p style="margin-top:6px;">The platform enables <strong>Guests</strong> to search and book hotels, resorts, hostels, apartments and studios; lets <strong>Hosts / Property Owners</strong> list and manage their own properties; and gives the <strong>StayBd Admin</strong> full control over verification, pricing, commissions, discounts and payouts — all through a single centralized system.</p>
+    </div>
+  </div>
+
+  <!-- Vision -->
+  <div class="section avoid">
+    <div class="sec-title">2. Scope &amp; Vision Alignment</div>
+    <p style="color:#64748b; font-size:9.5px; margin-bottom:9px;">The solution fully delivers the platform vision agreed with the client. Here is how each user role will use StayBd, step by step:</p>
+
+    <!-- Guests -->
+    <div class="role-card">
+      <div class="role-icon">G</div>
+      <div class="role-body">
+        <div class="role-head"><span class="role-name">Guests</span><span class="role-tag">Find &amp; Book Stays</span></div>
+        <div class="role-desc">Travelers search verified properties, compare options, and book securely with a transparent price breakdown.</div>
+        <div class="role-flow">
+          <span class="flow-item">Search</span><span class="flow-arrow">→</span><span class="flow-item">Explore</span><span class="flow-arrow">→</span><span class="flow-item">Compare</span><span class="flow-arrow">→</span><span class="flow-item">Book</span><span class="flow-arrow">→</span><span class="flow-item">Pay</span><span class="flow-arrow">→</span><span class="flow-item">Stay</span><span class="flow-arrow">→</span><span class="flow-item">Review</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hosts -->
+    <div class="role-card host">
+      <div class="role-icon">H</div>
+      <div class="role-body">
+        <div class="role-head"><span class="role-name">Hosts / Property Owners</span><span class="role-tag">List &amp; Earn</span></div>
+        <div class="role-desc">Owners list their properties, control availability &amp; pricing, and receive bookings with earnings tracked automatically.</div>
+        <div class="role-flow">
+          <span class="flow-item">Register</span><span class="flow-arrow">→</span><span class="flow-item">List Property</span><span class="flow-arrow">→</span><span class="flow-item">Manage Availability</span><span class="flow-arrow">→</span><span class="flow-item">Receive Bookings</span><span class="flow-arrow">→</span><span class="flow-item">Earn Money</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin -->
+    <div class="role-card admin">
+      <div class="role-icon">A</div>
+      <div class="role-body">
+        <div class="role-head"><span class="role-name">StayBd Admin &amp; Super Admin</span><span class="role-tag">Verify, Control &amp; Grow</span></div>
+        <div class="role-desc">The platform team approves listings &amp; KYC, sets commissions and price rules, and tracks financial health of the whole marketplace.</div>
+        <div class="role-flow">
+          <span class="flow-item">Manage</span><span class="flow-arrow">→</span><span class="flow-item">Monitor</span><span class="flow-arrow">→</span><span class="flow-item">Verify</span><span class="flow-arrow">→</span><span class="flow-item">Control</span><span class="flow-arrow">→</span><span class="flow-item">Analyze</span><span class="flow-arrow">→</span><span class="flow-item">Grow</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="note">All workflows run through a centralized system with automated communication, booking management, financial tracking and reporting.</p>
+  </div>
+
+  <!-- Deliverables -->
+  <div class="section">
+    <div class="sec-title">3. Deliverables</div>
+    <table>
+      <thead><tr><th style="width:26px;">#</th><th>Module</th><th style="width:48%;">Key Features</th></tr></thead>
+      <tbody>
+        <tr><td class="mn">1</td><td><strong>Foundation &amp; Database</strong></td><td>Monorepo scaffold, PostgreSQL schema, Prisma ORM, migration, seed data</td></tr>
+        <tr><td class="mn">2</td><td><strong>Authentication &amp; KYC</strong></td><td>Phone + OTP login, JWT (access + refresh), Bangladeshi NID verification, KYC approval gate</td></tr>
+        <tr><td class="mn">3</td><td><strong>Properties &amp; Rooms</strong></td><td>Property CRUD, room types, images, amenities, Google Maps pin, availability calendar</td></tr>
+        <tr><td class="mn">4</td><td><strong>Booking Engine</strong></td><td>Transactional booking with row-locking (no double-booking), pricing snapshot, commission engine, cancellation</td></tr>
+        <tr><td class="mn">5</td><td><strong>Guest Frontend</strong></td><td>Home with curated sections, search &amp; filters, property detail, checkout breakdown, My Bookings</td></tr>
+        <tr><td class="mn">6</td><td><strong>Owner Panel</strong></td><td>Dashboard, property/room management, earnings &amp; payout view, booking confirmation</td></tr>
+        <tr><td class="mn">7</td><td><strong>Admin Panel</strong></td><td>Property approval, KYC review queue, user management, booking oversight, content &amp; settings</td></tr>
+        <tr><td class="mn">8</td><td><strong>Super Admin (Finance)</strong></td><td>Commission config, price bounds, discount cap, payout management, roles, reports</td></tr>
+        <tr><td class="mn">9</td><td><strong>Testing &amp; Handover</strong></td><td>Unit + integration tests, double-booking concurrency test, README, architecture docs, deployment-ready code</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Tech stack -->
+  <div class="section avoid pb">
+    <div class="sec-title">4. Technology Stack</div>
+    <table>
+      <thead><tr><th style="width:32%;">Layer</th><th>Technology</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Frontend</strong></td><td>Next.js (App Router) + React + TypeScript + Tailwind CSS</td></tr>
+        <tr><td><strong>Backend API</strong></td><td>NestJS + TypeScript (REST, /api/v1)</td></tr>
+        <tr><td><strong>Database</strong></td><td>PostgreSQL 16 + Prisma ORM</td></tr>
+        <tr><td><strong>Auth</strong></td><td>JWT (access + refresh) + phone OTP</td></tr>
+        <tr><td><strong>Maps / Upload</strong></td><td>Google Maps JavaScript API · local/S3-compatible storage</td></tr>
+        <tr><td><strong>Deployment</strong></td><td>Hostinger VPS · Ubuntu 24.04 · Nginx · PM2</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Investment -->
+  <div class="section">
+    <div class="sec-title">5. Investment — ৳45,000 (Fixed, Milestone Based)</div>
+    <p style="color:#64748b; font-size:9.5px; margin-bottom:10px;">A transparent, step-by-step breakdown. Each stage is paid only after its deliverables are demonstrated and accepted — so you can see value at every step.</p>
+
+    <div class="ms-card">
+      <div class="ms-num">1</div>
+      <div class="ms-body">
+        <div class="ms-title">Advance / Kickoff + Design</div>
+        <div class="ms-desc">Agreement &amp; server setup · UI/UX design &amp; home page mockup approved · project kickoff</div>
+      </div>
+      <div class="ms-amt"><div class="a">৳13,500</div><div class="p">30%</div></div>
+    </div>
+    <div class="ms-card">
+      <div class="ms-num">2</div>
+      <div class="ms-body">
+        <div class="ms-title">Foundation, Auth &amp; KYC</div>
+        <div class="ms-desc">Monorepo + database · phone OTP login · JWT · KYC module &amp; booking gate</div>
+      </div>
+      <div class="ms-amt"><div class="a">৳9,000</div><div class="p">20%</div></div>
+    </div>
+    <div class="ms-card">
+      <div class="ms-num">3</div>
+      <div class="ms-body">
+        <div class="ms-title">Properties &amp; Booking Engine</div>
+        <div class="ms-desc">Property/room management · availability · transactional booking · pricing snapshot</div>
+      </div>
+      <div class="ms-amt"><div class="a">৳11,250</div><div class="p">25%</div></div>
+    </div>
+    <div class="ms-card">
+      <div class="ms-num">4</div>
+      <div class="ms-body">
+        <div class="ms-title">Owner, Admin &amp; Super Admin Panels</div>
+        <div class="ms-desc">All dashboards · KYC review queue · finance &amp; payouts · reports</div>
+      </div>
+      <div class="ms-amt"><div class="a">৳9,000</div><div class="p">20%</div></div>
+    </div>
+    <div class="ms-card">
+      <div class="ms-num">5</div>
+      <div class="ms-body">
+        <div class="ms-title">Testing &amp; Handover</div>
+        <div class="ms-desc">Full test suite · seed data · README · architecture docs · final delivery</div>
+      </div>
+      <div class="ms-amt"><div class="a">৳2,250</div><div class="p">5%</div></div>
+    </div>
+
+    <div class="ms-total">
+      <div class="l">TOTAL INVESTMENT (FIXED)</div>
+      <div class="v">৳45,000</div>
+    </div>
+    <p class="note">Prices in Bangladeshi Taka (BDT). All applicable taxes / VAT, if any, are additional.</p>
+  </div>
+</div>
+
+<!-- ================= PAGE 3 ================= -->
+<div class="bodypage">
+  <div class="headline">
+    <div class="h-left">
+      <div class="h-logo">D</div>
+      <div>
+        <div class="h-name">DIGIGHOR</div>
+        <div class="h-sub">Digital Solutions &amp; Software</div>
+      </div>
+    </div>
+    <div class="h-doc">
+      <h2>QUOTATION</h2>
+      <div class="ref">Ref: DG-STAYBD-2026-01 · Date: 20 Dec 2026</div>
+    </div>
+  </div>
+
+  <!-- Terms -->
+  <div class="section avoid">
+    <div class="sec-title">6. Terms &amp; Conditions</div>
+    <ul class="terms">
+      <li><strong>Payment:</strong> Milestone-based as shown above. Each stage is payable upon demonstration &amp; acceptance of its deliverables.</li>
+      <li><strong>Timeline:</strong> Estimated <strong>8–10 weeks</strong> from advance payment &amp; final requirement sign-off, subject to timely feedback and asset availability.</li>
+      <li><strong>Scope changes:</strong> Any feature outside this quotation is quoted separately before implementation.</li>
+      <li><strong>Client responsibilities:</strong> Provide Google Maps API key, server/VPS access, content &amp; timely review approvals.</li>
+      <li><strong>Maintenance:</strong> <strong>30 days</strong> free bug-fix support after final delivery. Extended support &amp; new phases (payment gateway, SMS, mobile apps) quoted separately.</li>
+      <li><strong>Validity:</strong> This quotation is valid for <span class="valid-badge">30 days</span> from the date above.</li>
+    </ul>
+  </div>
+
+  <!-- Contacts -->
+  <div class="section avoid">
+    <div class="sec-title">7. Contacts &amp; Portfolio</div>
+    <div class="contacts">
+      <div class="contact-box">
+        <div class="ch"><div class="dot">D</div><div class="ct">Digighor (Agency)</div></div>
+        <div class="cb">
+          <div class="r"><span class="k">Email</span><span class="v">support@digighor.online</span></div>
+          <div class="r"><span class="k">Phone</span><span class="v">01942293613 (WhatsApp)</span></div>
+          <div class="r"><span class="k">Founder</span><span class="v">Md Mitul Hasan</span></div>
+          <div class="r"><span class="k">Portfolio</span><span class="v">digighor.online/demos</span></div>
+        </div>
+      </div>
+      <div class="contact-box">
+        <div class="ch"><div class="dot">A</div><div class="ct">Engineer (Tech Lead)</div></div>
+        <div class="cb">
+          <div class="r"><span class="k">Name</span><span class="v">Al Mumeetu Saikat</span></div>
+          <div class="r"><span class="k">Phone</span><span class="v">01722301927</span></div>
+          <div class="r"><span class="k">Site</span><span class="v">almumeetu-hazel.vercel.app</span></div>
+          <div class="r"><span class="k">LinkedIn</span><span class="v">/in/almumeetu</span></div>
+        </div>
+      </div>
+      <div class="contact-box">
+        <div class="ch"><div class="dot">C</div><div class="ct">Client</div></div>
+        <div class="cb">
+          <div class="r"><span class="k">Name</span><span class="v">Md Tuhin</span></div>
+          <div class="r"><span class="k">Project</span><span class="v">StayBd</span></div>
+          <div class="r"><span class="k">Country</span><span class="v">Bangladesh</span></div>
+          <div class="r"><span class="k">Role</span><span class="v">Client / Owner</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Signature -->
+  <div class="sign">
+    <div class="sign-box">
+      <div class="rule">For Digighor</div>
+      <div class="name">Md Mitul Hasan</div>
+      <div class="role">Founder &amp; Owner</div>
+      <div class="date">Date: ______________</div>
+    </div>
+    <div class="sign-box">
+      <div class="rule">For Digighor</div>
+      <div class="name">Al Mumeetu Saikat</div>
+      <div class="role">Software Engineer (Tech Lead)</div>
+      <div class="date">Date: ______________</div>
+    </div>
+    <div class="sign-box">
+      <div class="rule">For StayBd (Client)</div>
+      <div class="name">Md Tuhin</div>
+      <div class="role">Authorized Signatory · Client</div>
+      <div class="date">Date: ______________</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    This quotation is prepared for StayBd by Digighor and is confidential. For any clarification, please contact support@digighor.online · 01942293613
+  </div>
+</div>
+
+</body>
+</html>
